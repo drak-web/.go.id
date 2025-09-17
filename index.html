@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drak Web - Marketplace Produk Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+        
+        /* Mobile menu animation */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+        
+        /* Glowing effect for cards */
+        .glow-on-hover:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Terminal typing animation */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 2s steps(40, end);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 overflow-x-hidden">
+    <!-- Header -->
+    <header class="bg-gray-800 border-b border-gray-700 shadow-lg sticky top-0 z-50 backdrop-blur-sm bg-opacity-95">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-cyan-400 rounded-lg flex items-center justify-center shadow-lg">
+                        <i class="fas fa-terminal text-gray-900 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-green-400 font-mono">Drak Web</h1>
+                        <p class="text-xs text-gray-400 font-mono">~/digital-marketplace</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-300 hover:text-green-400 transition-colors font-mono text-sm">
+                        <i class="fas fa-home mr-1"></i>home
+                    </a>
+                    <a href="#products" class="text-gray-300 hover:text-green-400 transition-colors font-mono text-sm">
+                        <i class="fas fa-box mr-1"></i>products
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-green-400 transition-colors font-mono text-sm">
+                        <i class="fas fa-envelope mr-1"></i>contact
+                    </a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile menu button -->
+                    <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-green-400 transition-colors">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobileMenu" class="md:hidden hidden bg-gray-800 border-t border-gray-700">
+                <div class="px-4 py-4 space-y-4">
+                    <a href="#" class="block text-gray-300 hover:text-green-400 transition-colors font-mono text-sm">
+                        <i class="fas fa-home mr-2"></i>home
+                    </a>
+                    <a href="#products" class="block text-gray-300 hover:text-green-400 transition-colors font-mono text-sm">
+                        <i class="fas fa-box mr-2"></i>products
+                    </a>
+                    <a href="#" class="block text-gray-300 hover:text-green-400 transition-colors font-mono text-sm">
+                        <i class="fas fa-envelope mr-2"></i>contact
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-800 via-gray-900 to-black py-20 overflow-hidden">
+        <!-- Matrix-like background effect -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-green-400 to-cyan-400 transform rotate-12 scale-150"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="mb-6">
+                <span class="text-green-400 font-mono text-sm">$ ./start-marketplace.sh</span>
+            </div>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 font-mono">
+                <span class="text-green-400">Digital</span>
+                <span class="text-cyan-400">Marketplace</span>
+            </h2>
+            <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
+                <div class="text-left font-mono text-sm">
+                    <div class="text-gray-500 mb-2">// Premium API Keys & Developer Tools</div>
+                    <div class="text-green-400">const marketplace = {</div>
+                    <div class="text-cyan-400 ml-4">products: "25+ digital tools",</div>
+                    <div class="text-cyan-400 ml-4">customers: "10,000+ satisfied",</div>
+                    <div class="text-cyan-400 ml-4">support: "24/7 available"</div>
+                    <div class="text-green-400">};</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-green-400 transition-colors">
+                    <div class="text-3xl text-green-400 mb-2 font-mono font-bold">25+</div>
+                    <div class="text-gray-300 font-mono text-sm">digital_products</div>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-cyan-400 transition-colors">
+                    <div class="text-3xl text-cyan-400 mb-2 font-mono font-bold">10K+</div>
+                    <div class="text-gray-300 font-mono text-sm">happy_customers</div>
+                </div>
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-blue-400 transition-colors">
+                    <div class="text-3xl text-blue-400 mb-2 font-mono font-bold">24/7</div>
+                    <div class="text-gray-300 font-mono text-sm">tech_support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="text-green-400 font-mono text-sm mb-2">$ ls -la /products/</div>
+                <h3 class="text-3xl md:text-4xl font-bold text-green-400 font-mono mb-4">Digital Arsenal</h3>
+                <p class="text-gray-400 font-mono">// Browse our collection of premium developer tools</p>
+            </div>
+            
+            <!-- Filter -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-2 flex flex-wrap gap-2">
+                    <button class="filter-btn active bg-green-500 text-gray-900 px-4 py-2 rounded-md font-mono text-sm font-semibold" data-category="all">all</button>
+                    <button class="filter-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-md hover:bg-gray-600 font-mono text-sm" data-category="api">api_keys</button>
+                    <button class="filter-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-md hover:bg-gray-600 font-mono text-sm" data-category="tools">dev_tools</button>
+                    <button class="filter-btn bg-gray-700 text-gray-300 px-4 py-2 rounded-md hover:bg-gray-600 font-mono text-sm" data-category="template">templates</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div id="purchaseModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-800 border border-gray-600 rounded-lg max-w-md w-full shadow-2xl">
+            <!-- Terminal header -->
+            <div class="bg-gray-900 border-b border-gray-600 px-6 py-4 rounded-t-lg">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-green-400 font-mono text-sm">$ ./purchase.sh</span>
+                    </div>
+                    <button id="closeModal" class="text-gray-400 hover:text-red-400 transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="modalContent" class="p-6">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- License Verification Modal -->
+    <div id="licenseModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-800 border border-gray-600 rounded-lg max-w-md w-full shadow-2xl">
+            <!-- Terminal header -->
+            <div class="bg-gray-900 border-b border-gray-600 px-6 py-4 rounded-t-lg">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-green-400 font-mono text-sm">$ ./verify-license.sh</span>
+                    </div>
+                    <button id="closeLicenseModal" class="text-gray-400 hover:text-red-400 transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="licenseContent" class="p-6">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product data
+        const products = [
+            // API Keys (5 products)
+            {
+                id: 1,
+                name: "API Key Indomaret",
+                category: "api",
+                price: 300000,
+                rating: 4.8,
+                sold: 2847,
+                image: "🏪",
+                description: "API Key resmi Indomaret untuk integrasi sistem POS dan inventory management. Akses real-time ke database produk, harga, dan stok.",
+                benefits: ["Integrasi POS real-time", "Database produk lengkap", "Monitoring stok otomatis", "Support 24/7"]
+            },
+            {
+                id: 2,
+                name: "API Key GoPay",
+                category: "api",
+                price: 300000,
+                rating: 4.9,
+                sold: 3521,
+                image: "💳",
+                description: "API Key GoPay untuk integrasi payment gateway. Terima pembayaran digital dengan mudah dan aman.",
+                benefits: ["Payment gateway terintegrasi", "Keamanan tingkat bank", "Settlement otomatis", "Dashboard analytics"]
+            },
+            {
+                id: 3,
+                name: "API Key Lazada",
+                category: "api",
+                price: 300000,
+                rating: 4.7,
+                sold: 1923,
+                image: "🛒",
+                description: "API Key Lazada untuk seller automation. Kelola produk, pesanan, dan inventory secara otomatis.",
+                benefits: ["Auto product listing", "Order management", "Inventory sync", "Sales analytics"]
+            },
+            {
+                id: 4,
+                name: "API Key TikTok Shop",
+                category: "api",
+                price: 300000,
+                rating: 4.6,
+                sold: 2156,
+                image: "🎵",
+                description: "API Key TikTok Shop untuk integrasi e-commerce. Sinkronisasi produk dan pesanan otomatis.",
+                benefits: ["Product sync otomatis", "Order tracking", "Analytics dashboard", "Bulk operations"]
+            },
+            {
+                id: 5,
+                name: "API Key All-in-One",
+                category: "api",
+                price: 800000,
+                rating: 4.9,
+                sold: 1247,
+                image: "🚀",
+                description: "Paket lengkap semua API Key premium. Akses ke semua platform e-commerce dan payment gateway.",
+                benefits: ["Semua API dalam 1 paket", "Hemat 40% dari harga satuan", "Priority support", "Free updates selamanya"]
+            },
+            // Random products (20 products)
+            {
+                id: 6,
+                name: "Instagram Bot Premium",
+                category: "tools",
+                price: 150000,
+                rating: 4.5,
+                sold: 892,
+                image: "📱",
+                description: "Bot Instagram untuk auto like, follow, dan comment. Tingkatkan engagement secara otomatis.",
+                benefits: ["Auto engagement", "Safe algorithms", "Analytics report", "24/7 operation"]
+            },
+            {
+                id: 7,
+                name: "WhatsApp Blast Tool",
+                category: "tools",
+                price: 250000,
+                rating: 4.7,
+                sold: 1456,
+                image: "💬",
+                description: "Tool untuk broadcast pesan WhatsApp massal. Ideal untuk marketing dan promosi.",
+                benefits: ["Broadcast unlimited", "Contact management", "Message scheduling", "Delivery reports"]
+            },
+            {
+                id: 8,
+                name: "SEO Keyword Generator",
+                category: "tools",
+                price: 180000,
+                rating: 4.4,
+                sold: 743,
+                image: "🔍",
+                description: "Generate keyword SEO berkualitas tinggi untuk website dan content marketing.",
+                benefits: ["10,000+ keywords", "Competition analysis", "Trend tracking", "Export to Excel"]
+            },
+            {
+                id: 9,
+                name: "E-commerce Template Pack",
+                category: "template",
+                price: 120000,
+                rating: 4.6,
+                sold: 2341,
+                image: "🎨",
+                description: "Kumpulan template e-commerce responsive dan modern. Siap pakai untuk berbagai niche.",
+                benefits: ["50+ templates", "Mobile responsive", "SEO optimized", "Easy customization"]
+            },
+            {
+                id: 10,
+                name: "Social Media Scheduler",
+                category: "tools",
+                price: 200000,
+                rating: 4.8,
+                sold: 1678,
+                image: "📅",
+                description: "Jadwalkan posting di semua platform social media secara otomatis.",
+                benefits: ["Multi-platform support", "Content calendar", "Auto posting", "Analytics dashboard"]
+            },
+            {
+                id: 11,
+                name: "Email Marketing Suite",
+                category: "tools",
+                price: 350000,
+                rating: 4.7,
+                sold: 987,
+                image: "📧",
+                description: "Suite lengkap untuk email marketing campaign dengan automation dan analytics.",
+                benefits: ["Email automation", "A/B testing", "Segmentation", "ROI tracking"]
+            },
+            {
+                id: 12,
+                name: "Landing Page Builder",
+                category: "template",
+                price: 280000,
+                rating: 4.5,
+                sold: 1234,
+                image: "🏗️",
+                description: "Drag & drop landing page builder dengan conversion optimization.",
+                benefits: ["Drag & drop editor", "High conversion templates", "A/B testing", "Mobile optimized"]
+            },
+            {
+                id: 13,
+                name: "Crypto Trading Bot",
+                category: "tools",
+                price: 450000,
+                rating: 4.3,
+                sold: 567,
+                image: "₿",
+                description: "Bot trading cryptocurrency otomatis dengan strategi teruji.",
+                benefits: ["Auto trading", "Risk management", "Multiple exchanges", "Backtesting"]
+            },
+            {
+                id: 14,
+                name: "Video Editor Templates",
+                category: "template",
+                price: 160000,
+                rating: 4.6,
+                sold: 1890,
+                image: "🎬",
+                description: "Template video editor untuk content creator dan marketer.",
+                benefits: ["100+ templates", "4K quality", "Easy editing", "Commercial license"]
+            },
+            {
+                id: 15,
+                name: "Shopify Theme Collection",
+                category: "template",
+                price: 220000,
+                rating: 4.8,
+                sold: 1456,
+                image: "🛍️",
+                description: "Koleksi theme Shopify premium untuk berbagai jenis toko online.",
+                benefits: ["25+ premium themes", "Mobile responsive", "Fast loading", "SEO ready"]
+            },
+            {
+                id: 16,
+                name: "Facebook Ads Manager",
+                category: "tools",
+                price: 320000,
+                rating: 4.4,
+                sold: 789,
+                image: "📊",
+                description: "Tool untuk mengelola dan mengoptimalkan Facebook Ads campaign.",
+                benefits: ["Campaign optimization", "Audience insights", "ROI tracking", "Auto bidding"]
+            },
+            {
+                id: 17,
+                name: "Content Writing AI",
+                category: "tools",
+                price: 380000,
+                rating: 4.7,
+                sold: 1123,
+                image: "✍️",
+                description: "AI-powered content generator untuk blog, social media, dan marketing.",
+                benefits: ["AI content generation", "Multiple languages", "SEO optimized", "Plagiarism free"]
+            },
+            {
+                id: 18,
+                name: "WordPress Plugin Bundle",
+                category: "tools",
+                price: 190000,
+                rating: 4.5,
+                sold: 2567,
+                image: "🔌",
+                description: "Bundle plugin WordPress premium untuk meningkatkan performa website.",
+                benefits: ["50+ premium plugins", "Lifetime updates", "Priority support", "Money back guarantee"]
+            },
+            {
+                id: 19,
+                name: "Mobile App Templates",
+                category: "template",
+                price: 400000,
+                rating: 4.6,
+                sold: 678,
+                image: "📱",
+                description: "Template aplikasi mobile untuk iOS dan Android dengan source code.",
+                benefits: ["iOS & Android", "Source code included", "Easy customization", "App store ready"]
+            },
+            {
+                id: 20,
+                name: "Google Ads Optimizer",
+                category: "tools",
+                price: 270000,
+                rating: 4.8,
+                sold: 1345,
+                image: "🎯",
+                description: "Tool untuk mengoptimalkan Google Ads campaign dan meningkatkan ROI.",
+                benefits: ["Keyword optimization", "Bid management", "Quality score improvement", "Conversion tracking"]
+            },
+            {
+                id: 21,
+                name: "Affiliate Marketing Kit",
+                category: "tools",
+                price: 330000,
+                rating: 4.5,
+                sold: 892,
+                image: "💰",
+                description: "Kit lengkap untuk memulai affiliate marketing dengan tools dan panduan.",
+                benefits: ["Complete toolkit", "Training materials", "Link management", "Commission tracking"]
+            },
+            {
+                id: 22,
+                name: "Logo Design Templates",
+                category: "template",
+                price: 140000,
+                rating: 4.7,
+                sold: 2134,
+                image: "🎨",
+                description: "Koleksi template logo profesional untuk berbagai industri.",
+                benefits: ["1000+ logo templates", "Vector format", "Easy customization", "Commercial license"]
+            },
+            {
+                id: 23,
+                name: "Inventory Management System",
+                category: "tools",
+                price: 420000,
+                rating: 4.6,
+                sold: 567,
+                image: "📦",
+                description: "Sistem manajemen inventory lengkap untuk bisnis retail dan wholesale.",
+                benefits: ["Real-time tracking", "Multi-location support", "Barcode scanning", "Reports & analytics"]
+            },
+            {
+                id: 24,
+                name: "Email Template Collection",
+                category: "template",
+                price: 110000,
+                rating: 4.4,
+                sold: 1789,
+                image: "📮",
+                description: "Koleksi template email marketing responsive dan profesional.",
+                benefits: ["200+ templates", "Mobile responsive", "Easy customization", "Spam-free design"]
+            },
+            {
+                id: 25,
+                name: "CRM Software License",
+                category: "tools",
+                price: 500000,
+                rating: 4.9,
+                sold: 423,
+                image: "👥",
+                description: "Lisensi software CRM lengkap untuk mengelola customer relationship.",
+                benefits: ["Customer management", "Sales pipeline", "Email integration", "Mobile app included"]
+            }
+        ];
+
+        let orders = [];
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            setupEventListeners();
+        });
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filteredProducts = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+            
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="bg-gray-800 border border-gray-700 rounded-lg hover:border-green-400 transition-all duration-300 overflow-hidden group hover:shadow-2xl hover:shadow-green-400/20">
+                    <div class="p-6">
+                        <!-- Terminal-style header -->
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            </div>
+                            <div class="text-xs text-gray-500 font-mono">${product.category}.exe</div>
+                        </div>
+                        
+                        <div class="text-4xl mb-4 text-center filter group-hover:brightness-125 transition-all">${product.image}</div>
+                        
+                        <div class="bg-gray-900 border border-gray-600 rounded p-3 mb-4 font-mono text-sm">
+                            <div class="text-green-400 mb-1">$ cat ${product.name.toLowerCase().replace(/\s+/g, '_')}.info</div>
+                            <div class="text-cyan-400 font-semibold">${product.name}</div>
+                        </div>
+                        
+                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">${product.description}</p>
+                        
+                        <div class="flex items-center mb-4 bg-gray-900 rounded p-2">
+                            <div class="flex text-yellow-400 mr-3">
+                                ${Array(5).fill().map((_, i) => `
+                                    <i class="fas fa-star text-xs ${i < Math.floor(product.rating) ? '' : 'text-gray-600'}"></i>
+                                `).join('')}
+                            </div>
+                            <span class="text-sm text-gray-400 font-mono">${product.rating}/5.0</span>
+                        </div>
+                        
+                        <div class="space-y-3 mb-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400 font-mono text-sm">price:</span>
+                                <div class="text-xl font-bold text-green-400 font-mono">
+                                    Rp ${product.price.toLocaleString('id-ID')}
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400 font-mono text-sm">downloads:</span>
+                                <div class="text-sm text-cyan-400 font-mono">
+                                    ${product.sold.toLocaleString('id-ID')}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="showLicenseModal(${product.id})" 
+                                class="w-full bg-gradient-to-r from-green-500 to-cyan-500 text-gray-900 py-3 rounded-lg hover:from-green-400 hover:to-cyan-400 transition-all duration-300 font-mono font-bold shadow-lg hover:shadow-green-400/30">
+                            <i class="fas fa-download mr-2"></i>./install.sh
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupEventListeners() {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active', 'bg-green-500', 'text-gray-900');
+                        b.classList.add('bg-gray-700', 'text-gray-300');
+                    });
+                    this.classList.add('active', 'bg-green-500', 'text-gray-900');
+                    this.classList.remove('bg-gray-700', 'text-gray-300');
+                    
+                    currentFilter = this.dataset.category;
+                    renderProducts();
+                });
+            });
+
+            // Modal controls
+            document.getElementById('closeModal').addEventListener('click', closePurchaseModal);
+            document.getElementById('closeLicenseModal').addEventListener('click', closeLicenseModal);
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                const icon = this.querySelector('i');
+                
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.remove('hidden');
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close modals when clicking outside
+            document.getElementById('purchaseModal').addEventListener('click', function(e) {
+                if (e.target === this) closePurchaseModal();
+            });
+            document.getElementById('licenseModal').addEventListener('click', function(e) {
+                if (e.target === this) closeLicenseModal();
+            });
+        }
+
+        function showLicenseModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('licenseModal');
+            const content = document.getElementById('licenseContent');
+            
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4 filter brightness-125">${product.image}</div>
+                    <div class="bg-gray-900 border border-gray-600 rounded p-3 mb-4">
+                        <div class="text-green-400 font-mono text-sm mb-1">$ cat product.json</div>
+                        <h4 class="text-xl font-bold text-cyan-400 font-mono">${product.name}</h4>
+                    </div>
+                </div>
+                
+                <div class="bg-red-900 border border-red-600 rounded-lg p-4 mb-6">
+                    <div class="flex items-center mb-3">
+                        <i class="fas fa-shield-alt text-red-400 text-2xl mr-3"></i>
+                        <div>
+                            <div class="text-red-400 font-mono text-sm">// License Verification Required</div>
+                            <h4 class="text-lg font-bold text-red-300 font-mono">Developer Authentication</h4>
+                        </div>
+                    </div>
+                    <p class="text-red-200 text-sm font-mono leading-relaxed">
+                        Untuk mengakses produk digital ini, Anda harus memverifikasi bahwa Anda adalah developer resmi dengan memasukkan License Number Developer.
+                    </p>
+                </div>
+                
+                <form id="licenseForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-mono text-gray-300 mb-2">
+                            <i class="fas fa-key text-yellow-400 mr-2"></i>developer_license_number:
+                        </label>
+                        <input type="text" id="licenseNumber" required 
+                               placeholder="DEV-XXXX-XXXX-XXXX"
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-600 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-100 font-mono text-center tracking-wider">
+                        <div class="text-xs text-gray-400 font-mono mt-2">
+                            * Masukkan License Number Developer resmi Anda
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-600 rounded p-4">
+                        <div class="text-yellow-400 font-mono text-xs mb-2">// Information</div>
+                        <p class="text-xs text-gray-300 font-mono leading-relaxed">
+                            License Number Developer diperlukan untuk memverifikasi identitas Anda sebagai developer yang berhak mengakses produk digital premium ini. Jika Anda belum memiliki license, silakan hubungi admin.
+                        </p>
+                    </div>
+                    
+                    <div class="flex space-x-3 pt-4">
+                        <button type="button" onclick="closeLicenseModal()" 
+                                class="flex-1 bg-gray-700 text-gray-300 py-3 rounded-lg hover:bg-gray-600 transition-colors font-mono">
+                            ./cancel.sh
+                        </button>
+                        <button type="submit" 
+                                class="flex-1 bg-gradient-to-r from-yellow-500 to-orange-500 text-gray-900 py-3 rounded-lg hover:from-yellow-400 hover:to-orange-400 transition-all font-mono font-bold">
+                            ./verify.sh
+                        </button>
+                    </div>
+                </form>
+            `;
+            
+            modal.classList.remove('hidden');
+            
+            // Handle form submission
+            document.getElementById('licenseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                verifyLicense(productId);
+            });
+        }
+
+        function verifyLicense(productId) {
+            const licenseNumber = document.getElementById('licenseNumber').value.trim().toUpperCase();
+            const validLicenses = [
+                'DEV-2024-DRAK-WEB1',
+                'DEV-2024-PREMIUM-001',
+                'DEV-MASTER-2024-001',
+                'DEV-PRO-LICENSE-01'
+            ];
+            
+            if (validLicenses.includes(licenseNumber)) {
+                // License valid, proceed to purchase
+                closeLicenseModal();
+                showPurchaseModal(productId);
+            } else {
+                // License invalid
+                document.getElementById('licenseContent').innerHTML = `
+                    <div class="text-center">
+                        <div class="text-6xl text-red-400 mb-6">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        
+                        <div class="bg-red-900 border border-red-600 rounded-lg p-6 mb-6">
+                            <div class="text-red-400 font-mono text-sm mb-2">$ ./verify-failed.sh</div>
+                            <h4 class="text-xl font-bold mb-4 text-red-300 font-mono">License Verification Failed!</h4>
+                        </div>
+                        
+                        <div class="bg-gray-900 border border-red-600 rounded-lg p-4 mb-6">
+                            <div class="text-red-400 font-mono text-sm mb-2">error_code: INVALID_LICENSE</div>
+                            <p class="text-sm text-red-200 font-mono leading-relaxed">
+                                License Number yang Anda masukkan tidak valid atau tidak terdaftar dalam sistem kami. Silakan periksa kembali atau hubungi admin untuk mendapatkan License Number Developer yang valid.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <button onclick="showLicenseModal(${productId})" 
+                                    class="w-full bg-yellow-600 text-gray-900 py-3 rounded-lg hover:bg-yellow-500 transition-colors font-mono font-bold">
+                                ./retry-verification.sh
+                            </button>
+                            <button onclick="closeLicenseModal()" 
+                                    class="w-full bg-gray-700 text-gray-300 py-2 rounded-lg hover:bg-gray-600 transition-colors font-mono">
+                                ./exit.sh
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function showPurchaseModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('purchaseModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <div class="text-6xl mb-4 filter brightness-125">${product.image}</div>
+                    <div class="bg-gray-900 border border-gray-600 rounded p-3 mb-4">
+                        <div class="text-green-400 font-mono text-sm mb-1">$ cat product.json</div>
+                        <h4 class="text-xl font-bold text-cyan-400 font-mono">${product.name}</h4>
+                    </div>
+                    <div class="bg-gray-900 border border-green-500 rounded p-4">
+                        <div class="text-green-400 font-mono text-sm mb-1">price:</div>
+                        <div class="text-3xl font-bold text-green-400 font-mono">
+                            Rp ${product.price.toLocaleString('id-ID')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6 bg-gray-900 border border-gray-600 rounded p-4">
+                    <div class="text-cyan-400 font-mono text-sm mb-3">// Product Features</div>
+                    <ul class="space-y-2">
+                        ${product.benefits.map(benefit => `
+                            <li class="flex items-center text-sm text-gray-300">
+                                <i class="fas fa-check text-green-400 mr-3"></i>
+                                <span class="font-mono">${benefit}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                
+                <form id="purchaseForm" class="space-y-4">
+                    <div class="text-green-400 font-mono text-sm mb-4">// Customer Information</div>
+                    
+                    <div>
+                        <label class="block text-sm font-mono text-gray-300 mb-2">full_name:</label>
+                        <input type="text" id="buyerName" required 
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-gray-100 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-mono text-gray-300 mb-2">email_address:</label>
+                        <input type="email" id="buyerEmail" required 
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-gray-100 font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-mono text-gray-300 mb-2">whatsapp_number:</label>
+                        <input type="tel" id="buyerPhone" required 
+                               class="w-full px-4 py-3 bg-gray-900 border border-gray-600 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 text-gray-100 font-mono">
+                    </div>
+                    
+                    <div class="flex space-x-3 pt-6">
+                        <button type="button" onclick="closePurchaseModal()" 
+                                class="flex-1 bg-gray-700 text-gray-300 py-3 rounded-lg hover:bg-gray-600 transition-colors font-mono">
+                            ./cancel.sh
+                        </button>
+                        <button type="submit" 
+                                class="flex-1 bg-gradient-to-r from-green-500 to-cyan-500 text-gray-900 py-3 rounded-lg hover:from-green-400 hover:to-cyan-400 transition-all font-mono font-bold">
+                            ./confirm.sh
+                        </button>
+                    </div>
+                </form>
+            `;
+            
+            modal.classList.remove('hidden');
+            
+            // Handle form submission
+            document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                processPurchase(productId);
+            });
+        }
+
+        function processPurchase(productId) {
+            const product = products.find(p => p.id === productId);
+            const name = document.getElementById('buyerName').value;
+            const email = document.getElementById('buyerEmail').value;
+            const phone = document.getElementById('buyerPhone').value;
+            
+            const orderId = 'ORD-' + Date.now();
+            const paymentCode = 'PAY-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+            
+            const order = {
+                id: orderId,
+                productId: productId,
+                productName: product.name,
+                price: product.price,
+                buyerName: name,
+                buyerEmail: email,
+                buyerPhone: phone,
+                paymentCode: paymentCode,
+                status: 'Menunggu Pembayaran',
+                date: new Date().toLocaleString('id-ID')
+            };
+            
+            orders.unshift(order);
+            
+            // Show success message
+            document.getElementById('modalContent').innerHTML = `
+                <div class="text-center">
+                    <div class="text-6xl text-green-400 mb-6">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-green-500 rounded-lg p-6 mb-6">
+                        <div class="text-green-400 font-mono text-sm mb-2">$ ./order-success.sh</div>
+                        <h4 class="text-xl font-bold mb-4 text-green-400 font-mono">Order Created Successfully!</h4>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="bg-gray-900 border border-gray-600 rounded-lg p-4">
+                            <div class="text-cyan-400 font-mono text-sm mb-2">order_id:</div>
+                            <div class="font-mono font-bold text-lg text-gray-100 bg-gray-800 p-2 rounded border">${orderId}</div>
+                        </div>
+                        
+                        <div class="bg-gray-900 border border-blue-500 rounded-lg p-4">
+                            <div class="text-blue-400 font-mono text-sm mb-2">payment_code:</div>
+                            <div class="font-mono font-bold text-xl text-blue-400 bg-gray-800 p-3 rounded border">${paymentCode}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-900 border border-gray-600 rounded p-4 mb-6">
+                        <div class="text-yellow-400 font-mono text-sm mb-2">// System Message</div>
+                        <p class="text-sm text-gray-300 font-mono leading-relaxed">
+                            Admin akan segera menghubungi Anda melalui WhatsApp untuk konfirmasi pembayaran dan pengiriman produk digital.
+                        </p>
+                    </div>
+                    
+                    <button onclick="closePurchaseModal()" 
+                            class="w-full bg-gradient-to-r from-green-500 to-cyan-500 text-gray-900 py-3 rounded-lg hover:from-green-400 hover:to-cyan-400 transition-all font-mono font-bold">
+                        ./close.sh
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeLicenseModal() {
+            document.getElementById('licenseModal').classList.add('hidden');
+        }
+
+        function closePurchaseModal() {
+            document.getElementById('purchaseModal').classList.add('hidden');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98055f5b96dcce4b',t:'MTc1ODA3ODIyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
